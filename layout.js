@@ -1,6 +1,6 @@
 /* Shared header and footer. Edit the links here once; every page picks them up. */
 (function(){
-  var links=[['research.html','Research'],['experience.html','Experience'],['education.html','Education'],['events.html','Events'],['contact.html','Contact']];
+  var links=[['research.html','Research'],['background.html','Background'],['events.html','Events'],['contact.html','Contact']];
   var here=location.pathname.split('/').pop()||'index.html';
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(l[0]===here?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('');
   var s=document.currentScript, kind=s&&s.getAttribute('data-part');
