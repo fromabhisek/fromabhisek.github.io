@@ -1,0 +1,39 @@
+/* ==========================================================================
+   THEME — the one place to restyle the whole site.
+   Change a value here and every page follows. Nothing in style.css or the
+   HTML pages hard-codes a colour, font or radius any more.
+   (Two exceptions: assets/dots.svg is an image, so its dot colour is set
+   inside that file; and the Google Fonts <link> in each page's <head> must
+   list any new font family you switch to below.)
+   ========================================================================== */
+:root{
+  /* Colours */
+  --bg:#F4F2EC;            /* page background */
+  --ink:#14281F;           /* headings, strong text */
+  --muted:#4A5A52;         /* body copy */
+  --soft:#7C8A81;          /* captions, dates */
+  --line:#DAD8CD;          /* borders, dividers */
+  --line-strong:#BDBBB0;   /* hovered borders */
+  --green:#2F6B4F;         /* primary accent: links, labels, rings */
+  --clay:#C8553D;          /* secondary accent: breach dot, alerts */
+  --card:#FAF9F5;          /* cards and panels */
+  --tint-clay:#F8EDE8;
+  --tint-green:#EAF1EC;
+  --tag-line:#B8C9BE;      /* tag outlines */
+  --diagram-line:#CFCDC2;  /* research diagram tracks and links */
+  --diagram-frame:#C9CCBE; /* research diagram dashed frame */
+  --ring-soft:#9AA89F;     /* outer and inner hero rings */
+
+  /* Fonts (add the family to the Google Fonts link if you change these) */
+  --font-body:Inter,system-ui,sans-serif;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+
+  /* Shape and layout */
+  --radius:14px;
+  --radius-pill:999px;
+  --wrap-max:1080px;
+  --header-offset:76px;
+
+  /* Motion */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
