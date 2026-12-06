@@ -34,15 +34,17 @@ assets/dots.svg                  clustered dot background
 assets/favicon.svg               tab icon
 robots.txt, sitemap.xml          search engine files; add new pages to the sitemap
 scripts/bump-version.sh          cache-bust helper
+js/links.js                      every external link in one place (see Common edits)
 ```
 
 ## Common edits
 
 - **Change colours, fonts, corner radius or page width:** edit `css/theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
-- **Add or rename a nav item, or change the footer:** edit `js/layout.js` once.
+- **Add or rename a nav item:** edit `pages` in `js/links.js`. **Change the footer text or icons:** edit `js/layout.js`.
+- **Change or add an external link:** edit `js/links.js` only. In HTML write `<a data-link="cnerg">text</a>` and the script fills in the URL, new-tab and `rel` attributes. The footer icons read from the same file. Load `js/links.js` before `js/layout.js` on every page.
 - **Add an event:** copy the `<article class="card">` block in `events.html`.
 - **Add a job or degree:** copy a `<li>` in the timeline in `background.html`.
-- **Add a page:** copy an existing page, then add its link in `js/layout.js` and a `<url>` in `sitemap.xml`.
+- **Add a page:** copy an existing page, then add it to `pages` in `js/links.js` and a `<url>` in `sitemap.xml`.
 - **After changing CSS or JS:** run `scripts/bump-version.sh`, which updates the `?v=` number in every page, since browsers cache these files for a few minutes.
 
 ## Behaviour notes
@@ -62,7 +64,6 @@ scripts/bump-version.sh          cache-bust helper
 
 Ideas, in rough order of value:
 
-- Add the B.Tech college name to the Education entry.
 - Add publications, talks or preprints as soon as there is something to list, with a Publications section on the research page.
 - Add a downloadable CV.
 - Link the site from LinkedIn (Featured and the website field) and from the GitHub profile.
