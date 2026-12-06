@@ -14,7 +14,7 @@ The look is a light editorial style: cream background, dark green-black text, a 
 
 | Page | What is on it |
 |---|---|
-| `index.html` | Hero ("Securing LLM reasoning."), facts strip, About, links to the other pages |
+| `index.html` | Hero ("Securing LLM reasoning.") and an intro paragraph |
 | `research.html` | The ANRF project and an interactive diagram of how a reasoning-based exploit works, why common defenses miss it, open questions, status |
 | `background.html` | Experience (CNERG, CodeKart) and Education (MS, B.Tech) in one page |
 | `events.html` | Conferences and events, currently IndoML 2026 (Dec 18-20, 2026) |
