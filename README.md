@@ -1,0 +1,70 @@
+# fromabhisek.github.io
+
+Personal site of Abhisek Kar: MS by Research scholar and Project Associate at CNERG, IIT Kharagpur, working on LLM security and reasoning-based exploits.
+
+Live at https://fromabhisek.github.io
+
+## What it is
+
+A small static site: plain HTML, CSS and JavaScript, no build step, no framework. It is hosted free on GitHub Pages and updates a minute or two after every push to `main`.
+
+The look is a light editorial style: cream background, dark green-black text, a green accent and a terracotta highlight, with a clustered-dot backdrop and "breach ring" motif that match the LinkedIn banner and profile photo.
+
+## Pages
+
+| Page | What is on it |
+|---|---|
+| `index.html` | Hero ("Securing LLM reasoning."), facts strip, About, links to the other pages |
+| `research.html` | The ANRF project and an interactive diagram of how a reasoning-based exploit works, why common defenses miss it, open questions, status |
+| `background.html` | Experience (CNERG, CodeKart) and Education (MS, B.Tech) in one page |
+| `events.html` | Conferences and events, currently IndoML 2026 (Dec 18-20, 2026) |
+| `contact.html` | Institute email, LinkedIn, GitHub |
+
+## How it is organised
+
+```
+index.html, research.html, ...   page content only
+theme.css                        colours, fonts, radius, widths: restyle the whole site here
+style.css                        layout and components, using the theme tokens
+layout.js                        shared header, nav links and footer for every page
+site.js                          scroll-reveal animations and the hero dot drift
+viz.js                           the interactive exploit diagram on the research page
+assets/portrait.jpg              profile photo
+assets/dots.svg                  clustered dot background
+```
+
+## Common edits
+
+- **Change colours, fonts, corner radius or page width:** edit `theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
+- **Add or rename a nav item, or change the footer:** edit `layout.js` once.
+- **Add an event:** copy the `<article class="card">` block in `events.html`.
+- **Add a job or degree:** copy a `<li>` in the timeline in `background.html`.
+- **Add a page:** copy an existing page, then add its link in `layout.js`.
+- **After changing CSS or JS:** bump the `?v=` number on the links in the page `<head>`s, since browsers cache these files for a few minutes.
+
+## Behaviour notes
+
+- Animations only run when the visitor has not asked for reduced motion. With reduced motion on, content appears at once and the diagram jumps to its final state.
+- The exploit diagram is illustrative and simplified. It deliberately shows no real prompts or model outputs.
+- The contact page shows the institute email only.
+
+## What has been done
+
+1. Profile work: LinkedIn headline, About, Experience, Education, Skills, banner and profile photo, designed in the same visual style.
+2. Site v1: a single scrolling page with About, Research, Experience, Education and Contact, published on GitHub Pages.
+3. Site v2: new hero with the portrait inside the ring graphic, scroll animations, and a dedicated research page with the interactive exploit diagram.
+4. Restructure: each section became its own page, an Events page was added, a shared header and footer (`layout.js`) and a central `theme.css` were introduced, and Experience and Education were merged into Background.
+
+## Looking ahead
+
+Ideas, in rough order of value:
+
+- Add the B.Tech college name to the Education entry.
+- Add publications, talks or preprints as soon as there is something to list, with a Publications section on the research page.
+- Add a downloadable CV.
+- Link the site from LinkedIn (Featured and the website field) and from the GitHub profile.
+- Add more events, past and upcoming, and a short note on what was learned at each.
+- Add project pages, for example BIMBOX.AI work, with a short write-up each.
+- Add a custom domain through the GitHub Pages settings.
+- Add social preview images and a sitemap so shared links look good and search engines find every page.
+- Add a lightweight accessibility and mobile check before each larger change.
