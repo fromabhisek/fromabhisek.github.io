@@ -14,7 +14,7 @@ var L=window.SITE_LINKS={
   huggingface:'https://huggingface.co/fromabhisek',
   x:'https://x.com/fromabhisek',
   scholar:'',                      /* Google Scholar: add the URL when the profile exists */
-  email:'mailto:fromabhisek26@kgpian.iitkgp.ac.in',
+  email:'mailto:karabhisek16@gmail.com',
 
   /* People and organisations */
   cnerg:'https://cnerg-iitkgp.github.io/',

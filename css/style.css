@@ -29,8 +29,6 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
 .hero h1{font-size:clamp(46px,7.2vw,92px);line-height:1;margin:22px 0 24px}
 .hero h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--green) 22%,transparent) 62%);background-repeat:no-repeat;background-size:100% 100%}
 .hero .lead{font-size:clamp(19px,2.1vw,22px);line-height:1.55;color:color-mix(in srgb,var(--green) 80%,transparent);font-weight:500;font-style:italic;max-width:30em;margin:0}
-.btn{display:inline-block;padding:11px 20px;border:1.5px solid var(--ink);border-radius:var(--radius-pill);font-weight:500;font-size:15px;color:var(--ink);background:transparent;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:var(--ink);color:var(--bg);text-decoration:none}
 .portrait{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1}
 .portrait .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .portrait img{position:absolute;left:13.75%;top:13.75%;width:72.5%;height:72.5%;border-radius:50%;object-fit:cover;background:var(--bg)}
@@ -66,7 +64,6 @@ section.block{padding:84px 0;border-bottom:1px solid var(--line)}
 @media(max-width:620px){.tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}.tl li::before,.tl li::after{left:6px}}
 #contact{border-bottom:0}
 .mail{font:600 clamp(22px,3.4vw,34px)/1.2 var(--font-display);letter-spacing:-.02em;word-break:break-word}
-.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 footer{padding:30px 0 44px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .social{display:flex;gap:18px;flex-wrap:wrap}
@@ -78,7 +75,7 @@ footer{padding:30px 0 44px;color:var(--soft);font-size:14px;border-top:1px solid
 .rhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:96px 0 72px}
 .rhero .dots{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;pointer-events:none}
 .rhero .wrap{position:relative}
-.rhero h1{font-size:clamp(40px,6.4vw,80px);line-height:1.02;margin:20px 0 22px;max-width:12em}
+.rhero h1{text-wrap:balance;font-size:clamp(40px,6.4vw,80px);line-height:1.02;margin:20px 0 22px;max-width:12em}
 .rhero .lead{font-size:clamp(19px,2.1vw,22px);line-height:1.55;color:var(--muted);max-width:34em;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .chip{font-size:14px;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:var(--radius-pill);padding:6px 14px}

@@ -18,7 +18,7 @@ The look is a light editorial style: cream background, dark green-black text, a 
 | `research.html` | The ANRF project and an interactive diagram of how a reasoning-based exploit works, why common defenses miss it, open questions, status |
 | `background.html` | Experience (CNERG, CodeKart) and Education (MS, B.Tech) in one page |
 | `events.html` | Conferences and events, currently IndoML 2026 (Dec 18-20, 2026) |
-| `contact.html` | Institute email, LinkedIn, GitHub |
+| `contact.html` | Email, LinkedIn, GitHub |
 
 ## How it is organised
 
@@ -51,7 +51,7 @@ js/links.js                      every external link in one place (see Common ed
 
 - Animations only run when the visitor has not asked for reduced motion. With reduced motion on, content appears at once and the diagram jumps to its final state.
 - The exploit diagram is illustrative and simplified. It deliberately shows no real prompts or model outputs.
-- The contact page shows the institute email only.
+- The contact page shows one email address, set in `js/links.js` (the text shown on the page is in `contact.html`; keep the two in step).
 
 ## What has been done
 
