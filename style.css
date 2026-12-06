@@ -57,12 +57,6 @@ section.block{padding:84px 0;border-bottom:1px solid var(--line)}
 .card p{margin:0 0 14px;color:var(--muted)}
 .card p:last-child{margin-bottom:0}
 .tag{display:inline-block;font:500 12.5px var(--font-body);letter-spacing:.06em;color:var(--green);border:1px solid var(--tag-line);border-radius:var(--radius-pill);padding:4px 12px;margin:2px 6px 0 0}
-.more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:500;font-size:16px}
-.more span{transition:transform .2s}
-.more:hover span{transform:translateX(4px)}
-.more:hover{text-decoration:none}
-.news{margin-top:26px;max-width:760px;display:flex;gap:14px;align-items:baseline;color:var(--muted);font-size:16px}
-.news b{color:var(--clay);font-weight:500;white-space:nowrap}
 .tl{list-style:none;margin:0;padding:0;max-width:760px}
 .tl li{display:grid;grid-template-columns:176px 1fr;gap:24px;padding:0 0 38px}
 .tl li:last-child{padding-bottom:0}
