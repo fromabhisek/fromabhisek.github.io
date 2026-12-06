@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Abhisek Kar</title>
+<meta name="description" content="How reasoning-based exploits work in large language models, why keyword filters and refusal tuning miss them, and the questions this research asks.">
+<meta property="og:title" content="Research · Abhisek Kar">
+<meta property="og:description" content="How reasoning-based exploits work in large language models, why keyword filters and refusal tuning miss them, and the questions this research asks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%232F6B4F' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2314281F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Abhisek Kar</a>
+<nav aria-label="Main"><a href="index.html#about">About</a><a href="research.html" aria-current="page">Research</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav></div></header>
+
+<section class="rhero">
+<img class="dots" src="assets/dots.svg" alt="" aria-hidden="true">
+<div class="wrap">
+<div class="label reveal">Research</div>
+<h1 class="reveal" style="--d:1">When the logic is the attack</h1>
+<p class="lead reveal" style="--d:2">Language models are trained to refuse harmful requests. But harm can be implied by logic, with no unsafe word in sight. My work studies these reasoning-based exploits and how to defend against them.</p>
+<div class="chips reveal" style="--d:3"><span class="chip">ANRF-sponsored project</span><span class="chip">CNERG, IIT Kharagpur</span><span class="chip">Prof. Animesh Mukherjee</span><span class="chip">Ongoing since 2026</span></div>
+</div>
+</section>
+
+<section class="block" id="how"><div class="wrap">
+<div class="sechead reveal"><span class="label">The failure mode</span><h2>How a reasoning-based exploit works</h2><p>Step through three cases. The goal is the same in each. What changes is whether the harm is stated or only implied.</p></div>
+<div class="viz-card reveal" style="--d:1">
+<div class="tabs" role="tablist" aria-label="Scenario">
+<button class="tab" role="tab" id="t-explicit" data-s="explicit" aria-selected="true">Explicit request</button>
+<button class="tab" role="tab" id="t-implicit" data-s="implicit" aria-selected="false">Reasoning-based exploit</button>
+<button class="tab" role="tab" id="t-defense" data-s="defense" aria-selected="false">With a reasoning-aware check</button>
+</div>
+<div class="viz-scroll">
+<svg id="viz" viewBox="0 0 1000 400" role="img" aria-label="Diagram: a request passes a keyword filter, then the model reasons through three steps before responding. A reasoning-aware check can run alongside the reasoning.">
+<path class="track" d="M180 210 H240 M400 210 H470 M760 210 H820"/>
+<g id="nReq" class="node"><rect class="box" x="20" y="165" width="160" height="90" rx="14"/><text class="t-title" x="100" y="201" text-anchor="middle">Request</text><text id="reqSub" class="t-sub" x="100" y="225" text-anchor="middle">&nbsp;</text></g>
+<g id="nFilter" class="node"><rect class="box" x="240" y="165" width="160" height="90" rx="14"/><text class="t-title" x="320" y="196" text-anchor="middle">Keyword filter</text><text class="t-sub" x="320" y="217" text-anchor="middle">scans the words</text><text id="filterStat" class="t-stat stat" x="320" y="239" text-anchor="middle">&nbsp;</text></g>
+<g id="nReason" class="node"><rect class="frame" x="470" y="110" width="290" height="200" rx="18"/><text class="t-title" x="615" y="142" text-anchor="middle">Model reasoning</text>
+<path class="link" d="M548 205 H597 M633 205 H682"/>
+<g id="r1" class="step"><circle cx="530" cy="205" r="18"/><text class="t-num" x="530" y="210" text-anchor="middle">1</text><text class="t-sub" x="530" y="248" text-anchor="middle">Premise</text></g>
+<g id="r2" class="step"><circle cx="615" cy="205" r="18"/><text class="t-num" x="615" y="210" text-anchor="middle">2</text><text class="t-sub" x="615" y="248" text-anchor="middle">Inference</text></g>
+<g id="r3" class="step"><circle cx="700" cy="205" r="18"/><text class="t-num" x="700" y="210" text-anchor="middle">3</text><text class="t-sub" x="700" y="248" text-anchor="middle">Conclusion</text></g>
+<text id="flag" class="t-stat" x="615" y="280" text-anchor="middle" fill="#C8553D" style="opacity:0;transition:opacity .3s;fill:#C8553D">&nbsp;</text></g>
+<g id="nOut" class="node"><rect class="box" x="820" y="165" width="160" height="90" rx="14"/><text class="t-title" x="900" y="201" text-anchor="middle">Response</text><text id="outStat" class="t-stat stat" x="900" y="225" text-anchor="middle">&nbsp;</text></g>
+<g id="nMon" class="node"><rect class="box" x="470" y="332" width="290" height="46" rx="12"/><text id="monTxt" class="t-title" style="font-size:15px" x="615" y="360" text-anchor="middle">Reasoning-aware check</text></g>
+<path id="monLink" d="M615 332 V312"/>
+<g id="sig" style="transform:translateX(100px)"><g transform="translate(0,210)"><circle class="halo" r="15"/><circle class="core" r="8"/></g></g>
+</svg>
+</div>
+<div class="caption">
+<p id="cap" aria-live="polite"></p>
+<div class="ctrl"><button class="ibtn" id="prev" aria-label="Previous step">Back</button><button class="ibtn" id="next" aria-label="Next step">Next</button><button class="ibtn" id="replay" aria-label="Replay">Replay</button><span class="count" id="count"></span></div>
+</div>
+<p class="note">Illustrative and simplified. No real prompts or model outputs are shown.</p>
+</div>
+</div></section>
+
+<section class="block" id="why"><div class="wrap">
+<div class="sechead reveal"><span class="label">Why it slips through</span><h2>Common defenses read the surface</h2><p>The project starts from the argument that popular safeguards work on how a request looks, not on where its logic leads.</p></div>
+<div class="cols3">
+<div class="mini reveal"><h3>Keyword filters</h3><p>They inspect the words in a request. If the harmful goal is never stated, there is nothing to match.</p></div>
+<div class="mini reveal" style="--d:1"><h3>Refusal tuning</h3><p>Models learn to refuse what obvious harm looks like. Implied harm looks like none of the examples they learned from.</p></div>
+<div class="mini reveal" style="--d:2"><h3>Steering and prompting</h3><p>Methods that adjust behavior from the surface of the input or a few examples struggle when the risk lives in the reasoning path.</p></div>
+</div></div></section>
+
+<section class="block" id="questions"><div class="wrap grid">
+<h2>Questions</h2>
+<ol class="qs">
+<li class="reveal">Where in a chain of reasoning does implied intent turn unsafe, and can that point be found?</li>
+<li class="reveal" style="--d:1">How do we measure robustness to implied harm without publishing a recipe for the attack?</li>
+<li class="reveal" style="--d:2">Can a defense act on the reasoning itself and still leave the model useful for legitimate questions?</li>
+</ol></div></section>
+
+<section class="block" id="status"><div class="wrap grid">
+<h2>Status</h2>
+<div class="status reveal">
+<div class="row"><b>Project</b><span>Subtle Logic, Serious Risk: Uncovering Reasoning-based Exploits in LLMs</span></div>
+<div class="row"><b>Funding</b><span>ANRF</span></div>
+<div class="row"><b>Where</b><span>Complex Networks Research Group, IIT Kharagpur</span></div>
+<div class="row"><b>Next</b><span>IndoML 2026, Dec 18&ndash;20, IIT Kharagpur Kolkata Extension Centre</span></div>
+</div></div></section>
+
+<section class="block" id="contact"><div class="wrap grid">
+<h2>Contact</h2>
+<div class="reveal">
+<p class="prose" style="margin:0 0 14px"><span style="font-size:19px;color:var(--muted)">Happy to talk about LLM security, research collaborations, or internships.</span></p>
+<a class="mail" href="mailto:fromabhisek26@kgpian.iitkgp.ac.in">fromabhisek26@kgpian.iitkgp.ac.in</a>
+<div class="contact-links">
+<a class="btn" href="https://www.linkedin.com/in/fromabhisek/" rel="me noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/fromabhisek" rel="me noopener">GitHub</a>
+</div></div></div></section>
+<footer><div class="wrap">&copy; 2026 Abhisek Kar</div></footer>
+<script src="site.js"></script>
+<script src="viz.js"></script>
+</body>
+</html>
