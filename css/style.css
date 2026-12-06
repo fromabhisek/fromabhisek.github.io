@@ -50,13 +50,20 @@ section.block{padding:84px 0;border-bottom:1px solid var(--line)}
 .card p:last-child{margin-bottom:0}
 .tag{display:inline-block;font:500 12.5px var(--font-body);letter-spacing:.06em;color:var(--green);border:1px solid var(--tag-line);border-radius:var(--radius-pill);padding:4px 12px;margin:2px 6px 0 0}
 .tl{list-style:none;margin:0;padding:0;max-width:760px}
-.tl li{display:grid;grid-template-columns:176px 1fr;gap:24px;padding:0 0 38px}
+.tl li{position:relative;display:grid;grid-template-columns:176px 1fr;gap:44px;padding:0 0 38px}
 .tl li:last-child{padding-bottom:0}
 .when{font-size:15px;color:var(--soft);padding-top:5px}
 .tl h3{font-size:22px;line-height:1.3}
 .tl .org{color:var(--green);font-weight:500;margin:4px 0 10px}
 .tl p{margin:0;color:var(--muted);font-size:16.5px}
-@media(max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
+/* timeline rail: a dot per entry joined by a line; the current entry is filled and pulses */
+.tl li::before{content:"";position:absolute;left:198px;top:9px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--green);transform:translateX(-50%);z-index:1}
+.tl li::after{content:"";position:absolute;left:198px;top:21px;bottom:-9px;width:2px;background:linear-gradient(var(--tag-line),var(--line));transform:translateX(-50%)}
+.tl li:last-child::after{display:none}
+.tl li.now::before{background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 40%,transparent)}
+@media(prefers-reduced-motion:no-preference){.tl li.now::before{animation:nowpulse 2.4s ease-out infinite}}
+@keyframes nowpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+@media(max-width:620px){.tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}.tl li::before,.tl li::after{left:6px}}
 #contact{border-bottom:0}
 .mail{font:600 clamp(22px,3.4vw,34px)/1.2 var(--font-display);letter-spacing:-.02em;word-break:break-word}
 .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
