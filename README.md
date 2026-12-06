@@ -24,23 +24,26 @@ The look is a light editorial style: cream background, dark green-black text, a 
 
 ```
 index.html, research.html, ...   page content only
-theme.css                        colours, fonts, radius, widths: restyle the whole site here
-style.css                        layout and components, using the theme tokens
-layout.js                        shared header, nav links and footer for every page
-site.js                          scroll-reveal animations and the hero dot drift
-viz.js                           the interactive exploit diagram on the research page
-assets/portrait.jpg              profile photo
+css/theme.css                    colours, fonts, radius, widths: restyle the whole site here
+css/style.css                    layout and components, using the theme tokens
+js/layout.js                     shared header, nav links and footer for every page
+js/site.js                       scroll-reveal animations and the hero dot drift
+js/viz.js                        the interactive exploit diagram on the research page
+assets/portrait.jpg              profile photo (also the social preview image)
 assets/dots.svg                  clustered dot background
+assets/favicon.svg               tab icon
+robots.txt, sitemap.xml          search engine files; add new pages to the sitemap
+scripts/bump-version.sh          cache-bust helper
 ```
 
 ## Common edits
 
-- **Change colours, fonts, corner radius or page width:** edit `theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
-- **Add or rename a nav item, or change the footer:** edit `layout.js` once.
+- **Change colours, fonts, corner radius or page width:** edit `css/theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
+- **Add or rename a nav item, or change the footer:** edit `js/layout.js` once.
 - **Add an event:** copy the `<article class="card">` block in `events.html`.
 - **Add a job or degree:** copy a `<li>` in the timeline in `background.html`.
-- **Add a page:** copy an existing page, then add its link in `layout.js`.
-- **After changing CSS or JS:** bump the `?v=` number on the links in the page `<head>`s, since browsers cache these files for a few minutes.
+- **Add a page:** copy an existing page, then add its link in `js/layout.js` and a `<url>` in `sitemap.xml`.
+- **After changing CSS or JS:** run `scripts/bump-version.sh`, which updates the `?v=` number in every page, since browsers cache these files for a few minutes.
 
 ## Behaviour notes
 
@@ -66,5 +69,5 @@ Ideas, in rough order of value:
 - Add more events, past and upcoming, and a short note on what was learned at each.
 - Add project pages, for example BIMBOX.AI work, with a short write-up each.
 - Add a custom domain through the GitHub Pages settings.
-- Add social preview images and a sitemap so shared links look good and search engines find every page.
+- Replace the portrait with a dedicated 1200x630 social preview image.
 - Add a lightweight accessibility and mobile check before each larger change.
