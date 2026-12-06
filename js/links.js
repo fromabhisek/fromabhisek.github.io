@@ -22,6 +22,7 @@ var L=window.SITE_LINKS={
   iitkgp:'https://www.iitkgp.ac.in/',
   gcekjr:'https://www.gcekjr.ac.in/',
   bimbox:'https://bimbox.ai',
+  anrf:'https://anrf.gov.in/',
 
   /* Pages of this site (header nav, brand link). Add a page here and it appears in the nav. */
   home:'index.html',

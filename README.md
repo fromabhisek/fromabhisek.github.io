@@ -1,6 +1,6 @@
 # fromabhisek.github.io
 
-Personal site of Abhisek Kar: MS by Research scholar and Project Associate at CNERG, IIT Kharagpur, working on LLM security and reasoning-based exploits.
+Personal site of Abhisek Kar: MS by Research scholar and Project Associate II at CNERG, IIT Kharagpur, working on LLM security and reasoning-based exploits.
 
 Live at https://fromabhisek.github.io
 
