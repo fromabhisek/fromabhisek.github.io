@@ -31,6 +31,7 @@
   /* Fonts (add the family to the Google Fonts link if you change these) */
   --font-body:Inter,system-ui,sans-serif;
   --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-brand:Caveat,'Segoe Script','Bradley Hand',cursive;   /* the name in the header (handwritten) */
 
   /* Shape and layout */
   --radius:14px;
