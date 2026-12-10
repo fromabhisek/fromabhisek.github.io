@@ -250,3 +250,7 @@ header.open .menu-btn span:nth-child(3){top:21px;transform:rotate(-45deg)}
 /* @fromabhisek tag on the home headline: a filled parallelogram behind the text */
 .handle{position:relative;isolation:isolate;display:inline-block;margin:0 0 14px 4px;padding:7px 20px;color:var(--bg);font:600 14.5px/1 var(--font-display);letter-spacing:.04em}
 .handle::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green);transform:skewX(-16deg);border-radius:3px}
+
+/* green accents in the home headline: the dot of the "i" in Securing (the gradient flips colour just under the dot) and the final full stop */
+.hero h1 .idot{--cut:37.5%;background:linear-gradient(to bottom,var(--green) 0,var(--green) var(--cut),var(--ink) var(--cut));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .stop{color:var(--green)}
