@@ -13,8 +13,6 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
 .brand{font:600 18px var(--font-display);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{text-decoration:none}
-.brand{display:flex;flex-direction:column;line-height:1.15}
-.brand small{font:400 12.5px/1.2 var(--font-body);letter-spacing:.02em;color:var(--soft);margin-top:2px}
 nav{display:flex;gap:26px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{color:var(--muted);white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
@@ -23,7 +21,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
 @media(max-width:620px){.brand{font-size:16px}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden}
 .hero .dots{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;min-height:640px;padding-top:56px;padding-bottom:56px}
 .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:500;color:var(--green);font-size:16px}
@@ -163,6 +161,7 @@ footer{padding:54px 0 36px}
 .js:not(.no-motion) .hero .lead,
 .js:not(.no-motion) .portrait img,
 .js:not(.no-motion) .open-pill,
+.js:not(.no-motion) .handle,
 .js:not(.no-motion) .ray,.js:not(.no-motion) .bdot,.js:not(.no-motion) .pulse{opacity:0}
 .js:not(.no-motion) .hero h1 .hl{background-size:0 100%}
 .js:not(.no-motion) .arc{stroke-dasharray:1;stroke-dashoffset:1}
@@ -243,3 +242,7 @@ header.open .menu-btn span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .dots i:nth-child(8){--m:url(../assets/dots/g7.svg);animation-delay:4.55s}
 @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.65}}
+
+/* @fromabhisek tag on the home headline: a filled parallelogram behind the text */
+.handle{position:relative;isolation:isolate;display:inline-block;margin:0 0 14px 4px;padding:7px 20px;color:var(--bg);font:600 14.5px/1 var(--font-display);letter-spacing:.04em}
+.handle::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green);transform:skewX(-16deg);border-radius:3px}

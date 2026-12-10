@@ -3,6 +3,9 @@ export default function home({ $, enter, animate, stagger, EASE }) {
   const hero = document.querySelector('.hero');
   if (!hero) return;
 
+  enter($('.handle', hero), { opacity: [0, 1], transform: ['translateX(-16px)', 'translateX(0)'] },
+    { duration: 0.6, delay: 0.05, ease: EASE });
+
   enter($('h1 .w', hero), { opacity: [0, 1], transform: ['translateY(0.45em)', 'translateY(0)'] },
     { duration: 0.8, ease: EASE, delay: stagger(0.12, { startDelay: 0.15 }) });
 
