@@ -27,8 +27,12 @@ index.html, research.html, ...   page content only
 css/theme.css                    colours, fonts, radius, widths: restyle the whole site here
 css/style.css                    layout and components, using the theme tokens
 js/layout.js                     shared header, nav links and footer for every page
-js/site.js                       scroll-reveal animations and the hero dot drift
 js/viz.js                        the interactive exploit diagram on the research page
+js/motion/main.js                animation entry point (ES module): runs shared effects, then loads only the current page's file
+js/motion/core.js                shared helpers handed to every module
+js/motion/headings.js, reveal.js heading word-rise and scroll reveals, used on every page
+js/motion/pages/*.js             page-specific motion: home, research, background, contact
+js/vendor/motion.js              Motion 15.0.2 (animate, stagger, inView), self-hosted ES module, MIT licence
 assets/portrait.jpg              profile photo (also the social preview image)
 assets/dots.svg                  clustered dot background
 assets/favicon.svg               tab icon
@@ -42,6 +46,8 @@ js/links.js                      every external link in one place (see Common ed
 - **Change colours, fonts, corner radius or page width:** edit `css/theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
 - **Add or rename a nav item:** edit `pages` in `js/links.js`. **Change the footer text or icons:** edit `js/layout.js`.
 - **Change or add an external link:** edit `js/links.js` only. In HTML write `<a data-link="cnerg">text</a>` and the script fills in the URL, new-tab and `rel` attributes. The footer icons read from the same file. Load `js/links.js` before `js/layout.js` on every page.
+- **Animate something:** give it class `reveal` (add `style="--d:1"` to stagger), or `data-split` on a heading for word-by-word. For anything custom, add a file in `js/motion/pages/` and list it in `main.js`. Set `<body data-page="...">` to match.
+- **Test animations locally:** ES modules do not load from `file://`; run `python3 -m http.server` in the project folder and open http://localhost:8000.
 - **Add an event:** copy the `<article class="card">` block in `events.html`.
 - **Add a job or degree:** copy a `<li>` in the timeline in `background.html`.
 - **Add a page:** copy an existing page, then add it to `pages` in `js/links.js` and a `<url>` in `sitemap.xml`.
@@ -49,7 +55,7 @@ js/links.js                      every external link in one place (see Common ed
 
 ## Behaviour notes
 
-- Animations only run when the visitor has not asked for reduced motion. With reduced motion on, content appears at once and the diagram jumps to its final state.
+- Animations only run when the visitor has not asked for reduced motion; if the animation code fails to load, the page shows its final state after 4 seconds. With reduced motion on, content appears at once and the diagram jumps to its final state.
 - The exploit diagram is illustrative and simplified. It deliberately shows no real prompts or model outputs.
 - The contact page shows one email address, set in `js/links.js` (the text shown on the page is in `contact.html`; keep the two in step).
 
