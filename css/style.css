@@ -13,6 +13,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
 .brand{font:600 18px var(--font-display);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
 .brand:hover{text-decoration:none}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand small{font:400 12.5px/1.2 var(--font-body);letter-spacing:.02em;color:var(--soft);margin-top:2px}
 nav{display:flex;gap:26px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{color:var(--muted);white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
