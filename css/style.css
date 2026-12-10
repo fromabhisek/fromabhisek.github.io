@@ -20,7 +20,7 @@ nav::-webkit-scrollbar{display:none}
 nav a{color:var(--muted);white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink);text-decoration:none}
 nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
-@media(max-width:620px){nav{gap:18px;font-size:14px}.brand{font-size:16px}}
+@media(max-width:620px){.brand{font-size:16px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -165,7 +165,6 @@ footer{padding:30px 0 44px;color:var(--soft);font-size:14px;border-top:1px solid
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:520px){.mail{font-size:5.4vw;overflow-wrap:anywhere}}
 .rhero p.lead:empty{display:none}
-@media(max-width:700px){header nav{gap:14px;overflow-x:auto;white-space:nowrap}}
 
 /* intro */
 .intro{border-bottom:0;padding:96px 0 110px}
@@ -186,3 +185,21 @@ footer{padding:30px 0 44px;color:var(--soft);font-size:14px;border-top:1px solid
 .open-pill i b{position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:0}
 .mail{display:inline-block;padding-bottom:6px;background:linear-gradient(var(--green),var(--green)) 0 100%/100% 2px no-repeat}
 .mail:hover{text-decoration:none}
+
+/* hamburger menu (small screens) */
+.menu-btn{display:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:transparent;cursor:pointer;position:relative;color:var(--ink)}
+.menu-btn span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:27px}
+header.open .menu-btn span:nth-child(1){top:21px;transform:rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.menu-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
+@media(max-width:700px){
+  .menu-btn{display:block}
+  header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;overflow:visible;padding:6px 24px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px -18px rgba(20,40,31,.25);font-size:17px}
+  header.open nav{display:flex}
+  header nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+  header nav a:last-child{border-bottom:0}
+  header nav a[aria-current="page"]{color:var(--green);font-weight:500}
+}
+@media(prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
