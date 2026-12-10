@@ -1,5 +1,5 @@
 /* Motion entry point, loaded as <script type="module"> on every page.
-   - Shared effects (headings, scroll reveals) run everywhere.
+   - Shared effects (headings, scroll reveals, footer dock) run everywhere.
    - Page effects live in pages/<name>.js and are only downloaded on that page,
      chosen by <body data-page="...">.
    - Reduced motion, or any failure, adds html.no-motion so all content shows
@@ -20,7 +20,11 @@ async function start() {
     return;
   }
   const { ctx } = await import(`./core.js${version}`);
-  const shared = await Promise.all([import(`./headings.js${version}`), import(`./reveal.js${version}`)]);
+  const shared = await Promise.all([
+    import(`./headings.js${version}`),
+    import(`./reveal.js${version}`),
+    import(`./dock.js${version}`),
+  ]);
   shared.forEach((module) => module.default(ctx));
 
   const load = pages[document.body.dataset.page];

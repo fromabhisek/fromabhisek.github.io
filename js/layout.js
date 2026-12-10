@@ -25,9 +25,26 @@
     ['X (Twitter)',L.x,'<path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/>'],
     ['Google Scholar',L.scholar,'<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>']
   ].map(function(i){
-    var svg='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">'+i[2]+'</svg>';
+    var svg='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">'+i[2]+'</svg>';
     /* No URL yet: show the icon greyed out and not clickable. Put the link in i[1] to enable it. */
-    return i[1]?'<a href="'+i[1]+'" aria-label="'+i[0]+'" target="_blank" rel="me noopener">'+svg+'</a>':'<span class="off" title="'+i[0]+' (coming soon)" role="img" aria-label="'+i[0]+', coming soon">'+svg+'</span>';
+    return i[1]?'<a href="'+i[1]+'" aria-label="'+i[0]+'" data-tip="'+i[0]+'" target="_blank" rel="me noopener">'+svg+'</a>':'<span class="off" data-tip="'+i[0]+' (coming soon)" role="img" aria-label="'+i[0]+', coming soon">'+svg+'</span>';
   }).join('');
-  if(kind==='footer') document.write('<footer><div class="wrap foot"><span>@fromabhisek</span><div class="social">'+social+'</div></div></footer>');
+  if(kind==='footer') document.write('<footer><div class="wrap foot"><div class="social">'+social+'</div></div></footer>');
+  if(kind==='footer') (function(){
+    /* tooltip above each footer icon: one shared element that follows the hovered or focused icon */
+    var bar=document.querySelector('.social'), tip=document.createElement('span');
+    tip.className='tip';tip.setAttribute('aria-hidden','true');bar.appendChild(tip);
+    function place(el){
+      var b=bar.getBoundingClientRect(), r=el.getBoundingClientRect();
+      tip.textContent=el.getAttribute('data-tip');
+      tip.style.left=(r.left+r.width/2-b.left-bar.clientLeft)+'px';
+      tip.classList.add('show');
+    }
+    function item(t){return t.closest&&t.closest('[data-tip]')}
+    bar.addEventListener('pointerover',function(e){var el=item(e.target);if(el&&e.pointerType!=='touch')place(el)});
+    bar.addEventListener('pointermove',function(e){var el=item(e.target);if(el&&e.pointerType!=='touch')place(el)});
+    bar.addEventListener('pointerleave',function(){tip.classList.remove('show')});
+    bar.addEventListener('focusin',function(e){var el=item(e.target);if(el)place(el)});
+    bar.addEventListener('focusout',function(){tip.classList.remove('show')});
+  })();
 })();

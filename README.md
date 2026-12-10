@@ -30,7 +30,7 @@ js/layout.js                     shared header, nav links and footer for every p
 js/viz.js                        the interactive exploit diagram on the research page
 js/motion/main.js                animation entry point (ES module): runs shared effects, then loads only the current page's file
 js/motion/core.js                shared helpers handed to every module
-js/motion/headings.js, reveal.js heading word-rise and scroll reveals, used on every page
+js/motion/headings.js, reveal.js, dock.js  heading word-rise, scroll reveals, footer icon dock; used on every page
 js/motion/pages/*.js             page-specific motion: home, research, background, contact
 js/vendor/motion.js              Motion 15.0.2 (animate, stagger, inView), self-hosted ES module, MIT licence
 assets/portrait.jpg              profile photo (also the social preview image)

@@ -12,8 +12,8 @@ export const $ = (selector, root = document) => Array.from(root.querySelectorAll
 export const delayOf = (el) => Number(el.style.getPropertyValue('--d')) || 0;
 
 /**
- * animate(), then write the end state into inline style so nothing snaps back
- * when the animation is released. `target` is an element or an array of them.
+ * animate(), then write the end state into inline style and release the animation,
+ * so nothing snaps back and later style changes are not overridden. `target` is an element or an array of them.
  */
 export function enter(target, keyframes, options) {
   const els = Array.isArray(target) ? target : [target];
@@ -25,6 +25,7 @@ export function enter(target, keyframes, options) {
         el.style[prop] = Array.isArray(value) ? value[value.length - 1] : value;
       }
     });
+    animation.cancel(); /* release the finished animation so later inline changes (hover etc.) apply */
   });
   return animation;
 }
