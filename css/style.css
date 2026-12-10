@@ -24,7 +24,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .dots{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;object-fit:cover;pointer-events:none}
+.hero .dots{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;min-height:640px;padding-top:56px;padding-bottom:56px}
 .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:500;color:var(--green);font-size:16px}
 .eyebrow i{display:block;width:26px;height:2px;background:var(--green)}
@@ -89,7 +89,7 @@ footer{padding:54px 0 36px}
 
 /* research page */
 .rhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:96px 0 72px}
-.rhero .dots{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;pointer-events:none}
+.rhero .dots{position:absolute;inset:0;width:100%;height:100%;opacity:.7;pointer-events:none}
 .rhero .wrap{position:relative}
 .rhero h1{text-wrap:balance;font-size:clamp(40px,6.4vw,80px);line-height:1.02;margin:20px 0 22px;max-width:12em}
 .rhero .lead{font-size:clamp(19px,2.1vw,22px);line-height:1.55;color:var(--muted);max-width:34em;margin:0}
@@ -211,3 +211,35 @@ header.open .menu-btn span:nth-child(3){top:21px;transform:rotate(-45deg)}
   header nav a[aria-current="page"]{color:var(--green);font-weight:500}
 }
 @media(prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
+
+/* theme toggle and dark-mode touches */
+.hdr-right{display:flex;align-items:center;gap:22px}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.theme-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+.theme-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
+@media(max-width:700px){.hdr-right{margin-left:auto;margin-right:6px;gap:0}}
+/* smooth colour change when toggling (class is added for 400 ms only) */
+.theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{transition:background-color .35s,color .35s,border-color .35s,fill .35s,stroke .35s!important}
+:root[data-theme="dark"] .portrait img,:root[data-theme="dark"] .photos img{filter:brightness(.92)}
+
+/* theme switch: old and new snapshots are stacked, the new one is revealed by a growing circle (see layout.js) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+
+/* dot background: 8 static layers (assets/dots/g0..g7.svg used as masks) whose opacity pulses in a staggered
+   wave. Opacity animates on the GPU, so it stays smooth. The dot colour is the --dot theme token. */
+.dots i{position:absolute;inset:0;background:var(--dot);-webkit-mask:var(--m) center/cover no-repeat;mask:var(--m) center/cover no-repeat;opacity:.35;will-change:opacity;animation:twinkle 5.2s ease-in-out infinite}
+.dots i:nth-child(1){--m:url(../assets/dots/g0.svg)}
+.dots i:nth-child(2){--m:url(../assets/dots/g1.svg);animation-delay:.65s}
+.dots i:nth-child(3){--m:url(../assets/dots/g2.svg);animation-delay:1.3s}
+.dots i:nth-child(4){--m:url(../assets/dots/g3.svg);animation-delay:1.95s}
+.dots i:nth-child(5){--m:url(../assets/dots/g4.svg);animation-delay:2.6s}
+.dots i:nth-child(6){--m:url(../assets/dots/g5.svg);animation-delay:3.25s}
+.dots i:nth-child(7){--m:url(../assets/dots/g6.svg);animation-delay:3.9s}
+.dots i:nth-child(8){--m:url(../assets/dots/g7.svg);animation-delay:4.55s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.65}}

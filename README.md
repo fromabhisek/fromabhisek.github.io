@@ -24,7 +24,7 @@ The look is a light editorial style: cream background, dark green-black text, a 
 
 ```
 index.html, research.html, ...   page content only
-css/theme.css                    colours, fonts, radius, widths: restyle the whole site here
+css/theme.css                    colours (light and dark palettes), fonts, radius, widths: restyle the whole site here
 css/style.css                    layout and components, using the theme tokens
 js/layout.js                     shared header, nav links and footer for every page
 js/viz.js                        the interactive exploit diagram on the research page
@@ -34,7 +34,7 @@ js/motion/headings.js, reveal.js, dock.js  heading word-rise, scroll reveals, fo
 js/motion/pages/*.js             page-specific motion: home, research, background, contact
 js/vendor/motion.js              Motion 15.0.2 (animate, stagger, inView), self-hosted ES module, MIT licence
 assets/portrait.jpg              profile photo (also the social preview image)
-assets/dots.svg                  clustered dot background
+assets/dots/g0..g7.svg          the dot grid split in 8 layers, used as masks (colour = --dot in theme.css)
 assets/favicon.svg               tab icon
 robots.txt, sitemap.xml          search engine files; add new pages to the sitemap
 scripts/bump-version.sh          cache-bust helper
@@ -43,7 +43,8 @@ js/links.js                      every external link in one place (see Common ed
 
 ## Common edits
 
-- **Change colours, fonts, corner radius or page width:** edit `css/theme.css`. Nothing else hard-codes them. Exceptions: the dot colour lives inside `assets/dots.svg`, and a new font family must also be added to the Google Fonts link in each page's `<head>`.
+- **Change colours, fonts, corner radius or page width:** edit `css/theme.css`. Nothing else hard-codes them. Exception: a new font family must also be added to the Google Fonts link in each page's `<head>`.
+- **Dark mode:** the dark palette is the `:root[data-theme="dark"]` block at the end of `css/theme.css`. The toggle lives in `js/layout.js`; the choice is saved in the browser, and until a visitor chooses, the site follows their system setting. A new colour only needs a token in both palettes.
 - **Add or rename a nav item:** edit `pages` in `js/links.js`. **Change the footer text or icons:** edit `js/layout.js`.
 - **Change or add an external link:** edit `js/links.js` only. In HTML write `<a data-link="cnerg">text</a>` and the script fills in the URL, new-tab and `rel` attributes. The footer icons read from the same file. Load `js/links.js` before `js/layout.js` on every page.
 - **Animate something:** give it class `reveal` (add `style="--d:1"` to stagger), or `data-split` on a heading for word-by-word. For anything custom, add a file in `js/motion/pages/` and list it in `main.js`. Set `<body data-page="...">` to match.

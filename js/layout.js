@@ -5,7 +5,44 @@
   var here=location.pathname.split('/').pop()||'index.html';
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(l[0]===here?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('');
   var s=document.currentScript, kind=s&&s.getAttribute('data-part');
-  if(kind==='header') document.write('<header><div class="wrap"><a class="brand" href="'+(L.home||'index.html')+'">Abhisek Kar<small>@fromabhisek</small></a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button><nav id="site-nav" aria-label="Main">'+nav+'</nav></div></header>');
+  if(kind==='header') document.write('<header><div class="wrap"><a class="brand" href="'+(L.home||'index.html')+'">Abhisek Kar<small>@fromabhisek</small></a><div class="hdr-right"><nav id="site-nav" aria-label="Main">'+nav+'</nav><button class="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button></div></header>');
+  if(kind==='header') (function(){
+    /* light/dark toggle: remembers the choice; follows the system setting until one is made */
+    var root=document.documentElement, btn=document.querySelector('.theme-btn');
+    function apply(t,save){
+      root.setAttribute('data-theme',t);
+      btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');
+      if(save){try{localStorage.setItem('theme',t)}catch(e){}}
+    }
+    apply(root.getAttribute('data-theme')||'light',false);
+    btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(still){apply(next,true);return}
+      if(document.startViewTransition){
+        /* diagonal wipe: the new theme sweeps in from the top-left corner (View Transitions API) */
+        var w=innerWidth, h=innerHeight, lean=h*0.7;
+        var vt=document.startViewTransition(function(){apply(next,true)});
+        setTimeout(function(){if(root.getAttribute('data-theme')!==next)apply(next,true)},1500); /* safety net if the browser never runs the transition */
+        vt.ready.then(function(){
+          root.animate(
+            {clipPath:[
+              'polygon(0px 0px, 0px 0px, '+(-lean)+'px '+h+'px, 0px '+h+'px)',
+              'polygon(0px 0px, '+(w+lean)+'px 0px, '+w+'px '+h+'px, 0px '+h+'px)'
+            ]},
+            {duration:750,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'}
+          );
+        });
+      }else{
+        /* fallback: cross-fade the colours */
+        root.classList.add('theme-anim');
+        apply(next,true);
+        setTimeout(function(){root.classList.remove('theme-anim')},400);
+      }
+    });
+    var mq=matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change',function(e){var saved;try{saved=localStorage.getItem('theme')}catch(x){}if(!saved)apply(e.matches?'dark':'light',false)});
+  })();
   if(kind==='header') (function(){
     /* hamburger: opens the nav as a dropdown on small screens */
     var header=document.querySelector('header'), btn=header.querySelector('.menu-btn');

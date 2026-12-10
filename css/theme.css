@@ -2,9 +2,12 @@
    THEME — the one place to restyle the whole site.
    Change a value here and every page follows. Nothing in style.css or the
    HTML pages hard-codes a colour, font or radius any more.
-   (Two exceptions: assets/dots.svg is an image, so its dot colour is set
-   inside that file; and the Google Fonts <link> in each page's <head> must
-   list any new font family you switch to below.)
+   (One exception: the Google Fonts <link> in each page's <head> must list any
+   new font family you switch to below.)
+
+   Light is the default. Dark is applied with <html data-theme="dark">, chosen
+   from the visitor's saved choice or their system setting (see the inline
+   script in each page's <head> and the toggle in js/layout.js).
    ========================================================================== */
 :root{
   /* Colours */
@@ -23,6 +26,7 @@
   --diagram-line:#CFCDC2;  /* research diagram tracks and links */
   --diagram-frame:#C9CCBE; /* research diagram dashed frame */
   --ring-soft:#9AA89F;     /* outer and inner hero rings */
+  --dot:#CDD3C3;           /* background dots */
 
   /* Fonts (add the family to the Google Fonts link if you change these) */
   --font-body:Inter,system-ui,sans-serif;
@@ -37,3 +41,26 @@
   /* Motion */
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+
+/* Dark palette: override only the colours. Same names, so nothing else changes. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1A14;
+  --ink:#EDEFE9;
+  --muted:#B4BFB7;
+  --soft:#8A988F;
+  --line:#223228;
+  --line-strong:#33473B;
+  --green:#6FBF98;
+  --clay:#E58468;
+  --card:#15231B;
+  --tint-clay:#2A1C17;
+  --tint-green:#17291F;
+  --tag-line:#2F4A3B;
+  --diagram-line:#2C4034;
+  --diagram-frame:#34493C;
+  --ring-soft:#5C6F63;
+  --dot:#2C3C32;
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
