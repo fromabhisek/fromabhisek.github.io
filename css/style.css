@@ -34,8 +34,11 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current="page"]::after{
 .hero h1 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--green) 22%,transparent) 62%);background-repeat:no-repeat;background-size:100% 100%}
 .hero .lead{font-size:clamp(19px,2.1vw,22px);line-height:1.55;color:color-mix(in srgb,var(--green) 80%,transparent);font-weight:500;font-style:italic;max-width:30em;margin:0}
 .portrait{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1}
-.portrait .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.portrait img{position:absolute;left:13.75%;top:13.75%;width:72.5%;height:72.5%;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 38%,var(--card),var(--tint-green) 78%)}
+/* rounded variant (class "round" on .portrait in index.html; remove it for the free-standing bust below):
+   a circular crop of the cutout with a thin theme-green ring (outline) set slightly off the image; no backdrop or feathering */
+.portrait.round img{left:4%;top:4%;bottom:auto;width:92%;height:92%;border-radius:50%;object-fit:cover;-webkit-mask-image:none;mask-image:none;outline:2px solid var(--green);outline-offset:7px}
+/* free-standing bust straight on the page background: the shoulders and chest fade out at the edges */
+.portrait img{position:absolute;left:5%;bottom:0;width:90%;height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 70%,transparent 99%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;gap:20px}.portrait{order:-1;width:min(78vw,340px);justify-self:start}}
 
 /* sections */
@@ -165,14 +168,10 @@ footer{padding:54px 0 36px}
 .js:not(.no-motion) .hero .lead,
 .js:not(.no-motion) .portrait img,
 .js:not(.no-motion) .open-pill,
-.js:not(.no-motion) .handle,
-.js:not(.no-motion) .ray,.js:not(.no-motion) .bdot,.js:not(.no-motion) .pulse{opacity:0}
+.js:not(.no-motion) .handle{opacity:0}
 .js:not(.no-motion) .hero h1 .hl{background-size:0 100%}
-.js:not(.no-motion) .arc{stroke-dasharray:1;stroke-dashoffset:1}
 .js:not(.no-motion) .mail{background-size:0 2px}
 [data-split] .w,.hero h1 .w{display:inline-block}
-.pulse{transform-box:fill-box;transform-origin:center}
-.ray{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:520px){.mail{font-size:5.4vw;overflow-wrap:anywhere}}
 .rhero p.lead:empty{display:none}
