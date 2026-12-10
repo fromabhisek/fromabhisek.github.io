@@ -16,6 +16,10 @@ var L=window.SITE_LINKS={
   scholar:'',                      /* Google Scholar: add the URL when the profile exists */
   email:'mailto:karabhisek16@gmail.com',
 
+  /* Which profiles show as footer icons, in the order the icons are defined in js/layout.js.
+     Add a key here to show its icon (e.g. 'openreview'); remove it to hide the icon but keep the link above. */
+  footer:['linkedin','github','orcid','huggingface','x','scholar'],
+
   /* People and organisations */
   cnerg:'https://cnerg-iitkgp.github.io/',
   animesh:'https://cse.iitkgp.ac.in/~animeshm/',
